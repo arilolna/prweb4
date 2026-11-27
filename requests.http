@@ -1,0 +1,37 @@
+@host = http://localhost:3000
+
+### Список
+GET {{host}}/medicines
+
+### Пошук за назвою
+GET {{host}}/medicines?search=пара
+
+### Пошук + ліміт
+GET {{host}}/medicines?limit=2
+
+### Існуючий запис
+GET {{host}}/medicines/1
+
+### 404 Not Found
+GET {{host}}/medicines/99999
+
+### 201 Created
+POST {{host}}/medicines
+Content-Type: application/json
+
+{
+  "title": "Цетиризин",
+  "price": 95,
+  "dosageMg": 10,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-01"
+}
+
+### Часткове оновлення
+PATCH {{host}}/medicines/1
+Content-Type: application/json
+
+{ "price": 90 }
+
+### 204 No Content
+DELETE {{host}}/medicines/3
